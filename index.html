@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeup Tutorial - Interactive Video Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💄 Makeup Tutorial Master Class</h1>
+            <p>Follow along with step-by-step instructions and product recommendations</p>
+        </header>
+
+        <div class="main-content">
+            <div class="video-section">
+                <div class="player-wrapper">
+                    <video id="mainVideo" class="video-player" controls>
+                        <source src="media/makeuptutorial.mp4" type="video/mp4">
+                        <track kind="captions" src="media/english.vtt" srclang="en" label="English" id="track-en" default>
+                        <track kind="captions" src="media/french.vtt" srclang="fr" label="Français" id="track-fr">
+                        <track kind="captions" src="media/spanish.vtt" srclang="es" label="Español" id="track-es">
+                        Your browser does not support the video tag.
+                    </video>
+
+                    <div class="custom-controls">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="time-display">
+                                <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="control-buttons">
+                            <button id="playPauseBtn" class="control-btn primary">
+                                <span class="play-icon">▶</span>
+                            </button>
+                            <button id="rewindBtn" class="control-btn">⏪ 10s</button>
+                            <button id="forwardBtn" class="control-btn">10s ⏩</button>
+                            <button id="slowBtn" class="control-btn">🐢 0.5x</button>
+                            <button id="normalBtn" class="control-btn active">1x</button>
+                            <button id="fastBtn" class="control-btn">1.5x 🐇</button>
+                            
+                            <div class="volume-control">
+                                <button id="muteBtn" class="control-btn">🔊</button>
+                                <input type="range" id="volumeSlider" min="0" max="100" value="100" class="volume-slider">
+                            </div>
+                            
+                            <button id="fullscreenBtn" class="control-btn">⛶</button>
+                            
+                            <div class="caption-controls">
+                                <button id="captionBtn" class="control-btn">CC</button>
+                                <select id="languageSelect" class="language-select" disabled>
+                                    <option value="">Select Language</option>
+                                    <option value="en">English</option>
+                                    <option value="fr">Français</option>
+                                    <option value="es">Español</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="current-step" id="currentStep">
+                    <h3>💡 Current Step</h3>
+                    <p>Press play to begin the tutorial!</p>
+                </div>
+            </div>
+
+            <div class="products-sidebar">
+                <h2>🛍️ Products Featured</h2>
+                <div class="products-container" id="productsContainer">
+                    <p class="placeholder-text">Products will appear here as you watch the tutorial</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="steps-section">
+            <h2>📍 Tutorial Steps</h2>
+            <div class="steps-list" id="stepsList">
+            </div>
+            <button id="addStepBtn" class="add-step-btn">+ Add Custom Step</button>
+        </section>
+
+        <section class="products-gallery">
+            <h2>✨ All Products Used</h2>
+            <div class="gallery-grid" id="galleryGrid">
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
